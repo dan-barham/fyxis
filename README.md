@@ -77,7 +77,7 @@ button, bottom left).
 | `main/` | the firmware's own code: UI (`bigsix.c`), Bluetooth (`camera.c`), protocol (`camproto.c`), REC key, settings, Wi-Fi update |
 | `firmware/` | the ESP-IDF project: board set-up, build settings, partition table, a patch for Espressif's display adapter |
 | `sim/` | a Mac simulator that runs the same UI and protocol code in a window, against the real camera or a demo |
-| `enclosure/` | the OpenSCAD case model, ready-to-print STL/3MF files and a script to re-export them |
+| `enclosure/` | the OpenSCAD case model, ready-to-print STL/3MF files, the model as STEP, STL, 3MF, OBJ, glTF and PLY for other tools, and scripts to re-export them |
 | `usb-probe/` | the test firmware that showed USB control isn't possible without extra hardware (the PYXIS is always the USB host) |
 | `docs/`, `media/` | documentation, screenshots, renders and the demo video |
 

@@ -30,3 +30,5 @@ sim/lvgl/
 # Local tools
 .claude/
 /enclosure/archive/
+
+__pycache__/

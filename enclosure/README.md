@@ -46,6 +46,8 @@ board's USB-C ports face the back of the camera (matches the firmware's 180° sc
 | `stl/fyxis_tray.stl` | single colour (slot 1) |
 | `bigsix_enclosure.scad` | the parametric model (OpenSCAD) |
 | `make_3mf.py` | re-exports all three files from the model |
+| `models/` | the same model in other formats, for editing in other tools (see below) |
+| `export_models.py` | re-exports `models/` from the model |
 
 **In Bambu Studio:** open the two 3MFs and the tray STL. The cap and the key each come in as a single
 object with their inlays already in place as parts, and each part already has its filament slot.
@@ -63,6 +65,44 @@ python3 make_3mf.py
 
 The text uses Avenir Next Bold, which is installed on macOS. On another computer, set `font` to one
 that's installed there.
+
+## Editing in other tools
+
+The source is `bigsix_enclosure.scad`: change a parameter in OpenSCAD and re-export, and everything
+stays in step. To work on the case in another program instead, `models/` has it in common formats.
+Every part is in its assembled position (the case as mounted, looking at the screen: X toward the lens, Y up, Z out of
+the camera, Z = 0 on the side plate, millimetres), so the parts line up with each other. Two reference bodies
+are included but not printed: `ref_board` (the board and glass) and `ref_switch`.
+
+| File | Open with | What's in it |
+|---|---|---|
+| `models/fyxis_enclosure.step` | Fusion, SolidWorks, Onshape, FreeCAD, Inventor, Rhino, Shapr3D | an assembly with one named, coloured solid body per part |
+| `models/stl/<part>.stl` | anything: slicers, Tinkercad, Meshmixer, Blender | one part per file |
+| `models/fyxis_enclosure.3mf` | slicers, Windows 3D Builder, Fusion, PrusaSlicer | all parts as named, coloured objects |
+| `models/fyxis_enclosure.obj` + `.mtl` | Blender, Maya, Cinema 4D, SketchUp, ZBrush | all parts as named, coloured groups |
+| `models/fyxis_enclosure.glb` | Blender, web viewers, three.js, Windows 3D Viewer, AR | glTF binary, coloured (metres, as glTF expects) |
+| `models/fyxis_enclosure.ply` | MeshLab, CloudCompare | all parts, colour per vertex |
+
+The parts: `tray`, `cap`, `cap_inlay_white` ("FYXIS" and "USB"), `cap_inlay_red` (the key ring),
+`keycap`, `keycap_inlay` ("REC"), `ref_board`, `ref_switch`.
+
+**The STEP file** is built from the rendered mesh, as OpenSCAD has no STEP export. Every flat area is
+one planar face, so you can sketch on faces, push and pull them, cut holes and add features in a
+CAD program as usual. Curved areas (corner radii, the drafted sides, screw holes, the lettering)
+come in as fine flat facets, not true cylinders or fillets, so a fillet on one of those edges won't
+work. The inlays fill matching pockets in the cap and key, so if you
+move or reshape one, cut the new pocket too. For a deep change, edit the `.scad`.
+
+The cap's sides here are one smooth drafted surface. The print files build them from 0.2 mm steps
+(`cap_draft = "slices"`), which print the same but would turn into thousands of STEP faces.
+
+Re-export after changing the model (needs OpenSCAD; the STEP file also needs OpenCascade's Python
+bindings, or it's skipped with a note):
+
+```bash
+pip3 install cadquery-ocp
+python3 export_models.py
+```
 
 ## Before printing
 

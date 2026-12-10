@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Enclosure for other tools:** `enclosure/models/` has the case as a STEP assembly (Fusion,
+  SolidWorks, Onshape, FreeCAD...), plus STL, 3MF, OBJ, glTF and PLY. All parts are in their assembled
+  positions, with the board as a reference body. `export_models.py` re-exports them.
 - **Editors:** quick-pick chips in every editor (shutter angles and speeds, EIs, white balances, as
   well as frame rates), bigger Done and Custom buttons, and more room between each heading and its value.
 - **Frame rates:** rates the camera can't do at the current resolution are greyed out, and − / + and

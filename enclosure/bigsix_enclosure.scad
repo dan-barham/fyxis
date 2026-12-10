@@ -18,7 +18,8 @@
 // Coordinates (as mounted, looking at the screen): X toward the lens, Y up, Z out of the camera.
 // Z = 0 is the side plate's surface. All sizes in mm.
 
-part = "assembly"; // [assembly, section, section_key, cap, cap_inlay_white, cap_inlay_red, tray, keycap, keycap_inlay]
+part = "assembly"; // [assembly, section, section_key, cap, cap_inlay_white, cap_inlay_red, tray, keycap, keycap_inlay, board_ref, switch_ref]
+pose = "print";    // [print, assembled]  printed pieces: laid out to print, or where they sit on the camera
 screen_key = false;          // product shots: paint the screen pure green so a picture can be put there
 
 /* [Camera side plate (measured)] */
@@ -87,6 +88,7 @@ screw_pilot_d = 1.7;
 screw_head_d = 4.2;
 screw_head_depth = 0.9;
 dz = 0.2;                   // slice height of the sculpted cap
+cap_draft = "slices";       // [slices, roof]  roof: smooth sides, for CAD export (needs --enable=roof)
 
 /* [Key] */
 key = [26, 17];
@@ -195,10 +197,24 @@ module cap_slices() {
     }
 }
 
+// the same outside as one smooth surface: roof() height is the distance in from the outline, so
+// scaling it turns "inset grows with height" into a solid (draft below the chamfer, draft + 45° above)
+module cap_roof() {
+    t = tan(draft);
+    z0 = z_face - face_chamfer;
+    intersection() {
+        scale([1, 1, 1 / t]) roof(method = "voronoi") outer2d();
+        scale([1, 1, 1 / (1 + t)]) roof(method = "voronoi") offset(r = z0) outer2d();
+        translate([-1, -1, 0]) cube([L + 2, H_tab + 2, z_face]);
+    }
+}
+
+module cap_outer() { if (cap_draft == "roof") cap_roof(); else cap_slices(); }
+
 // shell with its cavity, plus the key well cup (switch plate as its floor)
 module cap_solid() {
     difference() {
-        cap_slices();
+        cap_outer();
         translate([0, 0, -1]) linear_extrude(z_lip + 1) inner2d();
     }
     translate([0, 0, z_plate_top - sw_plate_t]) linear_extrude(z_lip - (z_plate_top - sw_plate_t) + eps) cup2d();
@@ -385,15 +401,22 @@ module everything(with_cap = true) {
 }
 
 // ---------------------------------------------------------------- output (print orientation)
-module cap_print() { translate([0, H_tab, z_face]) rotate([180, 0, 0]) children(); }   // face down
-module key_print() { translate([0, 0, key_h]) rotate([180, 0, 0]) children(); }        // top down
+module cap_print() {                                                                     // face down
+    if (pose == "assembled") children(); else translate([0, H_tab, z_face]) rotate([180, 0, 0]) children();
+}
+module key_print() {                                                                     // top down
+    if (pose == "assembled") translate([sw[0], sw[1], z_key_top - key_h]) children();
+    else translate([0, 0, key_h]) rotate([180, 0, 0]) children();
+}
 
 if (part == "cap") cap_print() cap_body();
-else if (part == "cap_inlay_white") cap_print() intersection() { inlay_white(); cap_slices(); }
-else if (part == "cap_inlay_red") cap_print() intersection() { inlay_red(); cap_slices(); }
-else if (part == "tray") translate([0, 0, boss_h]) tray();                             // boss down
+else if (part == "cap_inlay_white") cap_print() intersection() { inlay_white(); cap_outer(); }
+else if (part == "cap_inlay_red") cap_print() intersection() { inlay_red(); cap_outer(); }
+else if (part == "tray") translate([0, 0, pose == "assembled" ? 0 : boss_h]) tray();   // boss down
 else if (part == "keycap") key_print() keycap_body();
 else if (part == "keycap_inlay") key_print() keycap_inlay();
+else if (part == "board_ref") board_ghost();             // reference only (not printed), as mounted
+else if (part == "switch_ref") switch_ghost();
 else if (part == "section") intersection() { everything(); translate([-30, pcb0[1] + usb_y[1], -20]) cube([L + 60, H_tab + 40, 60]); }
 else if (part == "section_key") intersection() { everything(); translate([sw[0], -20, -20]) cube([L, H_tab + 40, 60]); }
 else if (part == "assembly") { camera_ghost(); everything(); }

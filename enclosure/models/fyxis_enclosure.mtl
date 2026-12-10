@@ -1,0 +1,64 @@
+newmtl tray
+Kd 0.2902 0.3020 0.3216
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl cap
+Kd 0.1765 0.1843 0.2000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl cap_inlay_white
+Kd 0.9490 0.9490 0.9490
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl cap_inlay_red
+Kd 0.8157 0.1490 0.1098
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl keycap
+Kd 0.8157 0.1490 0.1098
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl keycap_inlay
+Kd 0.9490 0.9490 0.9490
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl ref_board
+Kd 0.1216 0.3725 0.6588
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
+newmtl ref_switch
+Kd 0.5412 0.3529 0.1686
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 20
+d 1
+illum 2
+
